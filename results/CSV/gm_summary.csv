@@ -1,0 +1,11 @@
+Device,Max_gm_A_per_V,Max_gm_mS_per_V,At_Vg_V
+gate_gaa_nmos_15nm_hfo2_idvg.plt,1.16443736e-05,0.011644,0.6854
+gate_gaa_nmos_15nm_sio2_hfo2_idvg.plt,1.02405180e-05,0.010241,0.6354
+IdVg_nmos_45nm_sio2_idvg_des.plt,5.00177820e-04,0.500178,0.9750
+IdVg_nmos_25nm_sio2_idvg_des.plt,6.12285640e-04,0.612286,0.9750
+IdVg_nmos_15nm_sio2_idvg_des.plt,6.89356160e-04,0.689356,0.9750
+gate_gaa_nmos_15nm_sio2_idvg.plt,9.87965800e-06,0.009880,0.7354
+IdVg_nmos_45nm_hfo2_fixed_idvg_des.plt,1.90388468e-03,1.903885,0.7750
+IdVg_nmos_25nm_hfo2_idvg_des.plt,2.15583374e-03,2.155834,0.8250
+gate_gaa_nmos_15nm_hfo2_sio2_idvg.plt,1.00473626e-05,0.010047,0.6354
+IdVg_nmos_15nm_hfo2_idvg_des.plt,2.34372800e-03,2.343728,0.8250

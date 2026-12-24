@@ -1,0 +1,132 @@
+****************************************************************************
+***                            Sentaurus Mesh                            ***
+***                          Version N-2017.09                           ***
+***                        (1.563, x86_64, Linux)                        ***
+***                                                                      ***
+***                       Copyright (C) 2005-2017                        ***
+***                            Synopsys, Inc.                            ***
+***                                                                      ***
+***  This software and the associated documentation are confidential     ***
+***  and proprietary to Synopsys, Inc.  Your use or disclosure of this   ***
+***  software is subject to the terms and conditions of a written        ***
+***  license agreement between you, or your company, and Synopsys, Inc.  ***
+****************************************************************************
+
+Compiled Tue Aug  8 20:56:53 PDT 2017 on: tcadprod35
+Running on: localhost.localdomain
+Hardware type: x86_64
+OS name: Linux
+OS release: 2.6.32-504.el6.x86_64
+OS version: #1 SMP Tue Sep 16 01:56:35 EDT 2014
+Process ID: 38389
+
+Flags used:
+
+** Generating 3d grid **
+
+
+===============================  brep quality  ===================================
+minAngle: 9.46232  [near (0.02 0.01 -0)]
+maxAngle: 135  [near (0.035 0.012 -0.002)]
+minDihedralAngle: 90  [near (0.035 0.022 -0.012),(0.035 -0.012 -0.012)] at region=R.GateSide2
+nVerts = 32  nTris = 76  nRegs = 6
+bmin: -0 -0.012 -0.012
+bmax: 0.055 0.022 0.022
+min edgeLength: 0.00282843  [near (0.02 0.011 -0.001)]
+min area: 1e-05  max area: 0.000255  total area: 0.007392 interface area: 0.00144
+volume: 2.134e-05
+Conformal? true
+Are all boundaries on bbox? false
+==================================================================================
+Creating binary tree...done.
+Smoothing out binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+===============================  brep quality  ===================================
+minAngle: 16.3895  [near (0.02 0.0081875 0.0103125)]
+maxAngle: 112.38  [near (0.02 0.0103125 0.0103125)]
+minDihedralAngle: 90  [near (0.035 0.022 -0.012),(0.034375 0.022 -0.012)] at region=R.GateSide2
+nVerts = 5346  nTris = 10880  nRegs = 6
+bmin: 0 -0.012 -0.012
+bmax: 0.055 0.022 0.022
+min edgeLength: 0.0003125  [near (0.02 0.0101562 0.00925)]
+min area: 1.17187e-07  max area: 9.13086e-07  total area: 0.007392 interface area: 0.00144
+volume: 2.134e-05
+Conformal? true
+Are all boundaries on bbox? false
+==================================================================================
+Number of vertices after binary tree generation : 
+  35937 (tree) + 5346 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Fixing diagonals...done.
+Building a generic Delaunay triangulation of the 15777 input vertices ...done.
+Setting up planar patches...done.
+Initializing protection spheres...done.
+Flipping edges...done. (15785 vertices, 93453 elements)
+Solving ridges...done. (15785 vertices, 93453 elements)
+Solving faces...done. (15785 vertices, 93453 elements)
+Optimizing elements...done. (15785 vertices)
+Recovering faces...done. (15785 vertices)
+Eliminating slivers...done. (169.522 degrees), maxWeight = 1.7363e-19 um^2.
+
+============================Report Non-Delaunay elements ============================
+Found 0 non-Delaunay elements
+Found 0 non-Delaunay boundary faces
+Found 0 non-Delaunay ridges
+==================================================================================
+
+
+The final mesh has: 
+   15777 points.
+   80618 elements.
+       6 regions.
+Max. connectivity = 48 located at (0.034375;-0.0066875;-0.001375)
+
+Smallest region: drain  Total volume: 0
+        MeshGen3DNew::getDelaunizerInput:      15.5s
+                 MeshGen3DNew::delaunize:        13s
+
+==============================  tet-grid quality  ================================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %       .    1  12  10   9  12   9   2  34   1   8  .   .    1  .   .     
+---------------------------------------------------------------------------------
+minAngle: 9.52728  maxAngle: 155.553
+nVerts = 15777  nTets = 80618  nMats = 3
+max connectivity (tets per node): 48
+bmin: 0 -0.012 -0.012
+bmax: 0.055 0.022 0.022
+min edgeLength: 0.0003125  [near (0.0322266 0.0005625 0.0101562)]
+min volume: 2.44141e-11  max volume: 6.46769e-10  Total volume: 2.134e-05
+bbox  volume: 6.358e-05
+Are all boundaries on bbox? false
+=================================================================================
+
+Smallest region: R.OxSide2  Total volume: 1.44e-06
+Interpolating data...done.
+done.
+Saving file gaa_nmos_15nm_hfo2_msh.tdr...done.
+
+===============================  Timer Report===================================
+              Total Mesh Generation Time:      36.5s       100%
+                       Rate of #Vertices:       433
+                          Rate of #Edges:         0
+                          Rate of #Faces:  2.03e+03
+                       Rate of #Elements:  2.21e+03
+
+                              BinaryTree:      5.78s      15.8%
+                                 Imprint:       1.4s      3.84%
+                           DelaunayInput:      9.41s      25.8%
+                           DiagonalFixer:  0.000676s   0.00185%
+                          InsertVertices:      6.14s      16.8%
+                              Delaunizer:      5.56s      15.2%
+                        SphereProtection:     0.431s      1.18%
+                        SolveConstraints:      2.45s      6.73%
+                        OptimizeElements:     0.927s      2.54%
+                            RecoverFaces:       1.7s      4.67%
+                           SliverRemover:      1.97s       5.4%
+                            Time Covered:      35.8s      98.1%
+

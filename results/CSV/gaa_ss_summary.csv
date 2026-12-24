@@ -1,0 +1,5 @@
+Device,Approx_SS_mV_per_decade
+gate_gaa_nmos_15nm_hfo2_idvg.plt,162.30
+gate_gaa_nmos_15nm_sio2_hfo2_idvg.plt,175.75
+gate_gaa_nmos_15nm_sio2_idvg.plt,220.05
+gate_gaa_nmos_15nm_hfo2_sio2_idvg.plt,181.54

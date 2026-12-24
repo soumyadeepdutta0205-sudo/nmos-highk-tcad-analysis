@@ -1,0 +1,11 @@
+Device,Vth_est_V,Criterion_A
+gate_gaa_nmos_15nm_hfo2_idvg.plt,0.0100,1e-7
+gate_gaa_nmos_15nm_sio2_hfo2_idvg.plt,0.0226,1e-7
+IdVg_nmos_45nm_sio2_idvg_des.plt,0.0000,1e-7
+IdVg_nmos_25nm_sio2_idvg_des.plt,0.0000,1e-7
+IdVg_nmos_15nm_sio2_idvg_des.plt,0.0000,1e-7
+gate_gaa_nmos_15nm_sio2_idvg.plt,0.0386,1e-7
+IdVg_nmos_45nm_hfo2_fixed_idvg_des.plt,0.0000,1e-7
+IdVg_nmos_25nm_hfo2_idvg_des.plt,0.0000,1e-7
+gate_gaa_nmos_15nm_hfo2_sio2_idvg.plt,0.0386,1e-7
+IdVg_nmos_15nm_hfo2_idvg_des.plt,0.0000,1e-7

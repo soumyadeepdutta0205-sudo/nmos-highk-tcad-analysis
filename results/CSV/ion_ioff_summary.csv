@@ -1,0 +1,11 @@
+Device,Ioff_A,Ion_A,Ion_Ioff_ratio
+gate_gaa_nmos_15nm_hfo2_idvg.plt,1.16087934e-07,8.07588883e-06,6.9567e+01
+gate_gaa_nmos_15nm_sio2_hfo2_idvg.plt,9.51262077e-08,7.25632178e-06,7.6281e+01
+IdVg_nmos_45nm_sio2_idvg_des.plt,3.37872314e-06,2.71833597e-04,8.0455e+01
+IdVg_nmos_25nm_sio2_idvg_des.plt,9.28214704e-05,4.62999252e-04,4.9881e+00
+IdVg_nmos_15nm_sio2_idvg_des.plt,4.64568056e-04,9.14513586e-04,1.9685e+00
+gate_gaa_nmos_15nm_sio2_idvg.plt,8.54096168e-08,6.77139725e-06,7.9281e+01
+IdVg_nmos_45nm_hfo2_fixed_idvg_des.plt,6.44401280e-05,1.05118942e-03,1.6313e+01
+IdVg_nmos_25nm_hfo2_idvg_des.plt,5.87397636e-05,1.15062902e-03,1.9589e+01
+gate_gaa_nmos_15nm_hfo2_sio2_idvg.plt,8.46703846e-08,7.16001323e-06,8.4563e+01
+IdVg_nmos_15nm_hfo2_idvg_des.plt,3.67350734e-04,1.62417707e-03,4.4213e+00

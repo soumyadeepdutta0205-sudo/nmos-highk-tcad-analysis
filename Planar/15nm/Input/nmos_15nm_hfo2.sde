@@ -1,0 +1,174 @@
+;========================================================
+; 15-nm Planar NMOS - HfO2 High-K Structure
+; Units: micrometers
+;========================================================
+
+(sde:clear)
+(sdegeo:set-default-boolean "ABA")
+
+;--------------------------------------------------------
+; PARAMETERS
+;--------------------------------------------------------
+
+(define Lgate 0.015)
+(define Lsrc  0.100)
+(define Ldrn  0.100)
+(define Ltot  (+ Lsrc Lgate Ldrn))
+
+(define Tsi   0.100)
+
+; HfO2 physical thickness = 5 nm
+; approximately equivalent to ~0.89 nm SiO2 EOT
+(define Tox   0.005)
+
+(define Tpoly 0.010)
+
+;--------------------------------------------------------
+; SILICON BODY
+;--------------------------------------------------------
+
+(sdegeo:create-rectangle
+  (position 0.0 0.0 0.0)
+  (position Ltot Tsi 0.0)
+  "Silicon"
+  "R.Silicon")
+
+;--------------------------------------------------------
+; HfO2 GATE DIELECTRIC
+; Gate length = 15 nm
+;--------------------------------------------------------
+
+(sdegeo:create-rectangle
+  (position Lsrc (- Tox) 0.0)
+  (position (+ Lsrc Lgate) 0.0 0.0)
+  "HfO2"
+  "R.GateOxide")
+
+;--------------------------------------------------------
+; POLYSILICON GATE
+;--------------------------------------------------------
+
+(sdegeo:create-rectangle
+  (position 0.095 -0.015 0.0)
+  (position 0.120 -0.005 0.0)
+  "PolySilicon"
+  "R.PolyGate")
+
+;--------------------------------------------------------
+; CONTACT SETS
+;--------------------------------------------------------
+
+(sdegeo:define-contact-set
+  "source" 4.0 (color:rgb 1.0 0.0 0.0) "##")
+
+(sdegeo:define-contact-set
+  "drain" 4.0 (color:rgb 0.0 1.0 0.0) "##")
+
+(sdegeo:define-contact-set
+  "gate" 4.0 (color:rgb 0.0 0.0 1.0) "##")
+
+(sdegeo:define-contact-set
+  "body" 4.0 (color:rgb 1.0 0.0 1.0) "##")
+
+;--------------------------------------------------------
+; SOURCE CONTACT
+;--------------------------------------------------------
+
+(sdegeo:set-contact
+  (find-edge-id (position 0.050 0.0 0.0))
+  "source")
+
+;--------------------------------------------------------
+; DRAIN CONTACT
+;--------------------------------------------------------
+
+(sdegeo:set-contact
+  (find-edge-id
+    (position (+ Lsrc Lgate (/ Ldrn 2.0)) 0.0 0.0))
+  "drain")
+
+;--------------------------------------------------------
+; GATE CONTACT
+;--------------------------------------------------------
+
+(sdegeo:set-contact
+  (find-edge-id
+    (position (+ Lsrc (/ Lgate 2.0)) (- Tox Tpoly) 0.0))
+  "gate")
+
+;--------------------------------------------------------
+; BODY CONTACT
+;--------------------------------------------------------
+
+(sdegeo:set-contact
+  (find-edge-id
+    (position (+ Lsrc (/ Lgate 2.0)) Tsi 0.0))
+  "body")
+
+;--------------------------------------------------------
+; BACKGROUND P-TYPE DOPING
+;--------------------------------------------------------
+
+(sdedr:define-constant-profile
+  "Const.Body"
+  "BoronActiveConcentration"
+  1e16)
+
+(sdedr:define-constant-profile-region
+  "Place.Body"
+  "Const.Body"
+  "R.Silicon")
+
+;--------------------------------------------------------
+; SOURCE DOPING
+;--------------------------------------------------------
+
+(sdedr:define-refeval-window
+  "Win.Source"
+  "Rectangle"
+  (position 0.0 0.0 0.0)
+  (position Lsrc 0.030 0.0))
+
+(sdedr:define-constant-profile
+  "Const.Source"
+  "ArsenicActiveConcentration"
+  1e20)
+
+(sdedr:define-constant-profile-placement
+  "Place.Source"
+  "Const.Source"
+  "Win.Source"
+  0.0
+  "Replace")
+
+;--------------------------------------------------------
+; DRAIN DOPING
+;--------------------------------------------------------
+
+(sdedr:define-refeval-window
+  "Win.Drain"
+  "Rectangle"
+  (position (+ Lsrc Lgate) 0.0 0.0)
+  (position Ltot 0.030 0.0))
+
+(sdedr:define-constant-profile
+  "Const.Drain"
+  "ArsenicActiveConcentration"
+  1e20)
+
+(sdedr:define-constant-profile-placement
+  "Place.Drain"
+  "Const.Drain"
+  "Win.Drain"
+  0.0
+  "Replace")
+
+;--------------------------------------------------------
+; SAVE 15-nm HfO2 STRUCTURE
+;--------------------------------------------------------
+
+(sde:save-model "nmos_15nm_hfo2")
+
+;========================================================
+; END
+;========================================================

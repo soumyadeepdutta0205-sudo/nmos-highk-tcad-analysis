@@ -1,0 +1,178 @@
+(sde:clear)
+(sdegeo:set-default-boolean "ABA")
+
+; ==========================================
+; 15 nm GAA NMOS - geometry
+; All dimensions in micrometers
+; Channel axis: X
+; Nanowire cross-section: Y-Z
+; ==========================================
+
+(define Lext  0.020)
+(define Lg    0.015)
+(define Ltot  (+ (* 2 Lext) Lg))
+
+(define Wsi   0.010)
+(define Tox   0.002)
+(define Tgate 0.010)
+
+(define x1 Lext)
+(define x2 (+ Lext Lg))
+(define yo (- 0 Tox))
+(define zo (- 0 Tox))
+(define yg (- 0 (+ Tox Tgate)))
+(define zg (- 0 (+ Tox Tgate)))
+
+; ------------------------------------------
+; 1. Continuous silicon source-channel-drain
+; ------------------------------------------
+
+(sdegeo:create-cuboid
+  (position 0 0 0)
+  (position Ltot Wsi Wsi)
+  "Silicon" "R.Si")
+
+; ------------------------------------------
+; 2. Hybrid dielectric shell split along X
+(define xmid (+ x1 (/ Lg 2)))
+
+(sdegeo:create-cuboid (position x1 yo zo) (position xmid (+ Wsi Tox) 0) "SiO2" "R.LeftBottom")
+(sdegeo:create-cuboid (position xmid yo zo) (position x2 (+ Wsi Tox) 0) "HfO2" "R.RightBottom")
+(sdegeo:create-cuboid (position x1 yo Wsi) (position xmid (+ Wsi Tox) (+ Wsi Tox)) "SiO2" "R.LeftTop")
+(sdegeo:create-cuboid (position xmid yo Wsi) (position x2 (+ Wsi Tox) (+ Wsi Tox)) "HfO2" "R.RightTop")
+(sdegeo:create-cuboid (position x1 yo 0) (position xmid 0 Wsi) "SiO2" "R.LeftSide1")
+(sdegeo:create-cuboid (position xmid yo 0) (position x2 0 Wsi) "HfO2" "R.RightSide1")
+(sdegeo:create-cuboid (position x1 Wsi 0) (position xmid (+ Wsi Tox) Wsi) "SiO2" "R.LeftSide2")
+(sdegeo:create-cuboid (position xmid Wsi 0) (position x2 (+ Wsi Tox) Wsi) "HfO2" "R.RightSide2")
+(sdegeo:bool-unite (find-material-id "SiO2"))
+(sdegeo:bool-unite (find-material-id "HfO2"))
+(sdegeo:bool-unite (find-material-id "SiO2"))
+
+; ------------------------------------------
+; 3. Surrounding gate
+; Four non-overlapping slabs
+; ------------------------------------------
+
+; Bottom gate
+(sdegeo:create-cuboid
+  (position x1 yg zg)
+  (position x2 (+ Wsi Tox Tgate) yo)
+  "PolySilicon" "R.GateBottom")
+
+; Top gate
+(sdegeo:create-cuboid
+  (position x1 yg (+ Wsi Tox))
+  (position x2 (+ Wsi Tox Tgate)
+                (+ Wsi Tox Tgate))
+  "PolySilicon" "R.GateTop")
+
+; Side 1 gate
+(sdegeo:create-cuboid
+  (position x1 yg yo)
+  (position x2 yo (+ Wsi Tox))
+  "PolySilicon" "R.GateSide1")
+
+; Side 2 gate
+(sdegeo:create-cuboid
+  (position x1 (+ Wsi Tox) yo)
+  (position x2 (+ Wsi Tox Tgate) (+ Wsi Tox))
+  "PolySilicon" "R.GateSide2")
+
+; Unite the gate regions
+(sdegeo:bool-unite (find-material-id "PolySilicon"))
+
+; ==========================================
+; 4. ELECTRICAL CONTACTS
+; ==========================================
+
+(sdegeo:define-contact-set "source" 4
+  (color:rgb 1 0 0) "##")
+(sdegeo:define-contact-set "drain" 4
+  (color:rgb 0 1 0) "##")
+(sdegeo:define-contact-set "gate" 4
+  (color:rgb 0 0 1) "##")
+
+(sdegeo:set-current-contact-set "source")
+(sdegeo:set-contact-faces
+  (find-face-id (position 0 (/ Wsi 2) (/ Wsi 2)))
+  "source")
+
+(sdegeo:set-current-contact-set "drain")
+(sdegeo:set-contact-faces
+  (find-face-id (position Ltot (/ Wsi 2) (/ Wsi 2)))
+  "drain")
+
+(sdegeo:set-current-contact-set "gate")
+(sdegeo:set-contact-faces
+  (find-face-id
+    (position (+ Lext (/ Lg 2))
+              (/ Wsi 2)
+              (+ Wsi Tox Tgate)))
+  "gate")
+
+; ==========================================
+; 5. DOPING
+; ==========================================
+
+; P-type silicon channel and extensions
+(sdedr:define-constant-profile
+  "Dop.Channel" "BoronActiveConcentration" 1e16)
+(sdedr:define-constant-profile-region
+  "Place.Channel" "Dop.Channel" "R.Si")
+
+; N+ source
+(sdedr:define-refeval-window "Win.Source" "Cuboid"
+  (position 0 0 0)
+  (position Lext Wsi Wsi))
+
+(sdedr:define-constant-profile
+  "Dop.Source" "ArsenicActiveConcentration" 1e20)
+(sdedr:define-constant-profile-placement
+  "Place.Source"
+  "Dop.Source"
+  "Win.Source"
+  0.0
+  "Replace")
+
+; N+ drain
+(sdedr:define-refeval-window "Win.Drain" "Cuboid"
+  (position x2 0 0)
+  (position Ltot Wsi Wsi))
+
+(sdedr:define-constant-profile
+  "Dop.Drain" "ArsenicActiveConcentration" 1e20)
+(sdedr:define-constant-profile-placement
+  "Place.Drain"
+  "Dop.Drain"
+  "Win.Drain"
+  0.0
+  "Replace")
+
+; ==========================================
+; 6. MESH REFINEMENT
+; ==========================================
+
+(sdedr:define-refinement-window "Win.Mesh" "Cuboid"
+  (position 0 yg zg)
+  (position Ltot (+ Wsi Tox Tgate)
+                    (+ Wsi Tox Tgate)))
+
+(sdedr:define-refinement-size "Ref.Mesh"
+  0.002 0.002 0.002
+  0.0005 0.0005 0.0005)
+
+(sdedr:define-refinement-placement
+  "Place.Mesh" "Ref.Mesh" "Win.Mesh")
+
+; ==========================================
+; 7. SAVE AND GENERATE MESH
+; ==========================================
+
+(sde:save-model "gaa_nmos_15nm_sio2_hfo2")
+(sde:build-mesh "" "gaa_nmos_15nm_sio2_hfo2_msh")
+
+; ------------------------------------------
+; 4. Save geometry
+; ------------------------------------------
+
+(sde:save-model "gaa_nmos_15nm_sio2_hfo2")

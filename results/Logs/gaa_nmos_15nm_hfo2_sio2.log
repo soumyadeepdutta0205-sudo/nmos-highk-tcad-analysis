@@ -1,0 +1,119 @@
+Evaluating file gaa_nmos_15nm_hfo2_sio2.sde
+---> (sde:clear)
+()
+---> (sdegeo:set-default-boolean ABA)
+"ABA"
+---> (define Lext 0.02)
+Lext
+---> (define Lg 0.015)
+Lg
+---> (define Ltot (+ (* 2 Lext) Lg))
+Ltot
+---> (define Wsi 0.01)
+Wsi
+---> (define Tox 0.002)
+Tox
+---> (define Tgate 0.01)
+Tgate
+---> (define x1 Lext)
+x1
+---> (define x2 (+ Lext Lg))
+x2
+---> (define yo (- 0 Tox))
+yo
+---> (define zo (- 0 Tox))
+zo
+---> (define yg (- 0 (+ Tox Tgate)))
+yg
+---> (define zg (- 0 (+ Tox Tgate)))
+zg
+---> (sdegeo:create-cuboid (position 0 0 0) (position Ltot Wsi Wsi) Silicon R.Si)
+#[body 9 1]
+---> (define xmid (+ x1 (/ Lg 2)))
+xmid
+---> (sdegeo:create-cuboid (position x1 yo zo) (position xmid (+ Wsi Tox) 0) HfO2 R.LeftBottom)
+#[body 10 1]
+---> (sdegeo:create-cuboid (position xmid yo zo) (position x2 (+ Wsi Tox) 0) SiO2 R.RightBottom)
+#[body 11 1]
+---> (sdegeo:create-cuboid (position x1 yo Wsi) (position xmid (+ Wsi Tox) (+ Wsi Tox)) HfO2 R.LeftTop)
+#[body 12 1]
+---> (sdegeo:create-cuboid (position xmid yo Wsi) (position x2 (+ Wsi Tox) (+ Wsi Tox)) SiO2 R.RightTop)
+#[body 13 1]
+---> (sdegeo:create-cuboid (position x1 yo 0) (position xmid 0 Wsi) HfO2 R.LeftSide1)
+#[body 14 1]
+---> (sdegeo:create-cuboid (position xmid yo 0) (position x2 0 Wsi) SiO2 R.RightSide1)
+#[body 15 1]
+---> (sdegeo:create-cuboid (position x1 Wsi 0) (position xmid (+ Wsi Tox) Wsi) HfO2 R.LeftSide2)
+#[body 16 1]
+---> (sdegeo:create-cuboid (position xmid Wsi 0) (position x2 (+ Wsi Tox) Wsi) SiO2 R.RightSide2)
+#[body 17 1]
+---> (sdegeo:bool-unite (find-material-id SiO2))
+#[body 17 1]
+---> (sdegeo:bool-unite (find-material-id HfO2))
+#[body 16 1]
+---> (sdegeo:bool-unite (find-material-id SiO2))
+#[body 17 1]
+---> (sdegeo:create-cuboid (position x1 yg zg) (position x2 (+ Wsi Tox Tgate) yo) PolySilicon R.GateBottom)
+#[body 18 1]
+---> (sdegeo:create-cuboid (position x1 yg (+ Wsi Tox)) (position x2 (+ Wsi Tox Tgate) (+ Wsi Tox Tgate)) PolySilicon R.GateTop)
+#[body 19 1]
+---> (sdegeo:create-cuboid (position x1 yg yo) (position x2 yo (+ Wsi Tox)) PolySilicon R.GateSide1)
+#[body 20 1]
+---> (sdegeo:create-cuboid (position x1 (+ Wsi Tox) yo) (position x2 (+ Wsi Tox Tgate) (+ Wsi Tox)) PolySilicon R.GateSide2)
+#[body 21 1]
+---> (sdegeo:bool-unite (find-material-id PolySilicon))
+#[body 21 1]
+---> (sdegeo:define-contact-set source 4 (color:rgb 1 0 0) ##)
+()
+---> (sdegeo:define-contact-set drain 4 (color:rgb 0 1 0) ##)
+()
+---> (sdegeo:define-contact-set gate 4 (color:rgb 0 0 1) ##)
+()
+---> (sdegeo:set-current-contact-set source)
+""
+---> (sdegeo:set-contact-faces (find-face-id (position 0 (/ Wsi 2) (/ Wsi 2))) source)
+#t
+---> (sdegeo:set-current-contact-set drain)
+"source"
+---> (sdegeo:set-contact-faces (find-face-id (position Ltot (/ Wsi 2) (/ Wsi 2))) drain)
+#t
+---> (sdegeo:set-current-contact-set gate)
+"drain"
+---> (sdegeo:set-contact-faces (find-face-id (position (+ Lext (/ Lg 2)) (/ Wsi 2) (+ Wsi Tox Tgate))) gate)
+#t
+---> (sdedr:define-constant-profile Dop.Channel BoronActiveConcentration 1e+16)
+#t
+---> (sdedr:define-constant-profile-region Place.Channel Dop.Channel R.Si)
+#t
+---> (sdedr:define-refeval-window Win.Source Cuboid (position 0 0 0) (position Lext Wsi Wsi))
+#[body 74 1]
+---> (sdedr:define-constant-profile Dop.Source ArsenicActiveConcentration 1e+20)
+#t
+---> (sdedr:define-constant-profile-placement Place.Source Dop.Source Win.Source 0.0 Replace)
+#t
+---> (sdedr:define-refeval-window Win.Drain Cuboid (position x2 0 0) (position Ltot Wsi Wsi))
+#[body 75 1]
+---> (sdedr:define-constant-profile Dop.Drain ArsenicActiveConcentration 1e+20)
+#t
+---> (sdedr:define-constant-profile-placement Place.Drain Dop.Drain Win.Drain 0.0 Replace)
+#t
+---> (sdedr:define-refinement-window Win.Mesh Cuboid (position 0 yg zg) (position Ltot (+ Wsi Tox Tgate) (+ Wsi Tox Tgate)))
+#[body 76 1]
+---> (sdedr:define-refinement-size Ref.Mesh 0.002 0.002 0.002 0.0005 0.0005 0.0005)
+#t
+---> (sdedr:define-refinement-placement Place.Mesh Ref.Mesh Win.Mesh)
+#t
+---> (sde:save-model gaa_nmos_15nm_hfo2_sio2)
+#t
+---> (sde:build-mesh  gaa_nmos_15nm_hfo2_sio2_msh)
+#t
+---> (sde:save-model gaa_nmos_15nm_hfo2_sio2)
+#t
+---> #[end-of-file]
+"************************************************************************"
+"Sentaurus Structure Editor "
+"Start Time:    Sun Oct 18 21:53:54 2026"
+"End   Time:    Sun Oct 18 21:54:36 2026"
+"Total Execution Time (sec):    42"
+"Total System calls Time (sec): 0"
+"************************************************************************"
